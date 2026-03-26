@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Online Library</title>
+  <style>
+body
+{ 
+    font-family: Arial;
+    margin: 40px;
+    background:rgb(165, 165, 206);
+}
+h1
+{ 
+    text-align: center; 
+}
+form, table
+{ 
+    margin: 0 auto;
+}
+table 
+{
+border-collapse: collapse; 
+width: 70%; 
+background: #fff; 
+}
+th, td
+{ border: 1px solid #ddd; 
+  padding: 8px;
+ }
+th 
+{
+background: #333; 
+color: #fff;
+}
+    tr:nth-child(even) 
+    { 
+      background-color: #f2f2f2;
+}
+    input[type="text"] 
+    { margin: 5px;
+ }
+  </style>
+</head>
+<body>
+  <h1>Mini Online Library</h1>
+  <form id="bookForm">
+    <input type="text" id="title" placeholder="Book Title" required>
+    <input type="text" id="author" placeholder="Author" required>
+    <button type="submit">Add Book</button>
+  </form>
+  <br>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Title</th>
+        <th>Author</th>
+      </tr>
+    </thead>
+    <tbody id="bookTableBody">
+    
+    </tbody>
+  </table>
+  <script>
+    const form = document.getElementById('bookForm');
+    const tableBody = document.getElementById('bookTableBody');
+    let books = [];
+    form.onsubmit = function(e){
+      e.preventDefault();
+      const title = document.getElementById('title').value;
+      const author = document.getElementById('author').value;
+      books.push({title, author});
+      displayBooks();
+      form.reset();
+    };
+    function displayBooks(){
+      tableBody.innerHTML = '';
+      books.forEach((book, i) => {
+        let row = `<tr>
+          <td>${i+1}</td>
+          <td>${book.title}</td>
+          <td>${book.author}</td>
+        </tr>`;
+        tableBody.innerHTML += row;
+      });
+    }
+  </script>
+</body>
+</html>
